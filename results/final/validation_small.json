@@ -1,0 +1,282 @@
+{
+ "256 plain": {
+  "wall_iou": 0.6281,
+  "floor_iou": 0.6588,
+  "miou": 0.6434,
+  "wall_bf1": 0.4157,
+  "floor_bf1": 0.3698
+ },
+ "256 islands": {
+  "wall_iou": 0.6281,
+  "floor_iou": 0.6587,
+  "miou": 0.6434,
+  "wall_bf1": 0.4171,
+  "floor_bf1": 0.3707
+ },
+ "256 edges r2": {
+  "wall_iou": 0.6285,
+  "floor_iou": 0.6589,
+  "miou": 0.6437,
+  "wall_bf1": 0.4151,
+  "floor_bf1": 0.3677
+ },
+ "256 edges r4": {
+  "wall_iou": 0.6282,
+  "floor_iou": 0.6586,
+  "miou": 0.6434,
+  "wall_bf1": 0.417,
+  "floor_bf1": 0.3671
+ },
+ "320 plain": {
+  "wall_iou": 0.6474,
+  "floor_iou": 0.7012,
+  "miou": 0.6743,
+  "wall_bf1": 0.4598,
+  "floor_bf1": 0.4378
+ },
+ "320 islands": {
+  "wall_iou": 0.6474,
+  "floor_iou": 0.7011,
+  "miou": 0.6742,
+  "wall_bf1": 0.4615,
+  "floor_bf1": 0.4384
+ },
+ "320 edges r2": {
+  "wall_iou": 0.6477,
+  "floor_iou": 0.7012,
+  "miou": 0.6745,
+  "wall_bf1": 0.4591,
+  "floor_bf1": 0.4346
+ },
+ "320 edges r4": {
+  "wall_iou": 0.6472,
+  "floor_iou": 0.7004,
+  "miou": 0.6738,
+  "wall_bf1": 0.4587,
+  "floor_bf1": 0.4315
+ },
+ "384 plain": {
+  "wall_iou": 0.6582,
+  "floor_iou": 0.7139,
+  "miou": 0.686,
+  "wall_bf1": 0.485,
+  "floor_bf1": 0.4692
+ },
+ "384 islands": {
+  "wall_iou": 0.6582,
+  "floor_iou": 0.7139,
+  "miou": 0.686,
+  "wall_bf1": 0.488,
+  "floor_bf1": 0.4704
+ },
+ "384 edges r2": {
+  "wall_iou": 0.6585,
+  "floor_iou": 0.714,
+  "miou": 0.6862,
+  "wall_bf1": 0.486,
+  "floor_bf1": 0.4666
+ },
+ "384 edges r4": {
+  "wall_iou": 0.6579,
+  "floor_iou": 0.7131,
+  "miou": 0.6855,
+  "wall_bf1": 0.4839,
+  "floor_bf1": 0.4627
+ },
+ "384m plain": {
+  "wall_iou": 0.661,
+  "floor_iou": 0.7196,
+  "miou": 0.6903,
+  "wall_bf1": 0.4932,
+  "floor_bf1": 0.4753
+ },
+ "384m islands": {
+  "wall_iou": 0.661,
+  "floor_iou": 0.7195,
+  "miou": 0.6902,
+  "wall_bf1": 0.4955,
+  "floor_bf1": 0.4761
+ },
+ "384m edges r2": {
+  "wall_iou": 0.6611,
+  "floor_iou": 0.7194,
+  "miou": 0.6903,
+  "wall_bf1": 0.4921,
+  "floor_bf1": 0.4708
+ },
+ "384m edges r4": {
+  "wall_iou": 0.6603,
+  "floor_iou": 0.7182,
+  "miou": 0.6892,
+  "wall_bf1": 0.4889,
+  "floor_bf1": 0.4659
+ },
+ "448 plain": {
+  "wall_iou": 0.6596,
+  "floor_iou": 0.7187,
+  "miou": 0.6891,
+  "wall_bf1": 0.501,
+  "floor_bf1": 0.4901
+ },
+ "448 islands": {
+  "wall_iou": 0.6596,
+  "floor_iou": 0.7188,
+  "miou": 0.6892,
+  "wall_bf1": 0.5039,
+  "floor_bf1": 0.492
+ },
+ "448 edges r2": {
+  "wall_iou": 0.6598,
+  "floor_iou": 0.7186,
+  "miou": 0.6892,
+  "wall_bf1": 0.5018,
+  "floor_bf1": 0.4875
+ },
+ "448 edges r4": {
+  "wall_iou": 0.6593,
+  "floor_iou": 0.7176,
+  "miou": 0.6885,
+  "wall_bf1": 0.4993,
+  "floor_bf1": 0.4822
+ },
+ "512 plain": {
+  "wall_iou": 0.6576,
+  "floor_iou": 0.7127,
+  "miou": 0.6852,
+  "wall_bf1": 0.5039,
+  "floor_bf1": 0.498
+ },
+ "512 islands": {
+  "wall_iou": 0.6577,
+  "floor_iou": 0.7127,
+  "miou": 0.6852,
+  "wall_bf1": 0.5079,
+  "floor_bf1": 0.5001
+ },
+ "512 edges r2": {
+  "wall_iou": 0.6578,
+  "floor_iou": 0.7125,
+  "miou": 0.6851,
+  "wall_bf1": 0.5069,
+  "floor_bf1": 0.4961
+ },
+ "512 edges r4": {
+  "wall_iou": 0.6571,
+  "floor_iou": 0.7113,
+  "miou": 0.6842,
+  "wall_bf1": 0.5051,
+  "floor_bf1": 0.4905
+ },
+ "512m plain": {
+  "wall_iou": 0.6639,
+  "floor_iou": 0.7189,
+  "miou": 0.6914,
+  "wall_bf1": 0.5148,
+  "floor_bf1": 0.5054
+ },
+ "512m islands": {
+  "wall_iou": 0.664,
+  "floor_iou": 0.7188,
+  "miou": 0.6914,
+  "wall_bf1": 0.5178,
+  "floor_bf1": 0.5072
+ },
+ "512m edges r2": {
+  "wall_iou": 0.6638,
+  "floor_iou": 0.7184,
+  "miou": 0.6911,
+  "wall_bf1": 0.5152,
+  "floor_bf1": 0.502
+ },
+ "512m edges r4": {
+  "wall_iou": 0.6628,
+  "floor_iou": 0.7171,
+  "miou": 0.69,
+  "wall_bf1": 0.5108,
+  "floor_bf1": 0.4953
+ },
+ "320+448m plain": {
+  "wall_iou": 0.6644,
+  "floor_iou": 0.7214,
+  "miou": 0.6929,
+  "wall_bf1": 0.4999,
+  "floor_bf1": 0.4819
+ },
+ "320+448m islands": {
+  "wall_iou": 0.6644,
+  "floor_iou": 0.7213,
+  "miou": 0.6929,
+  "wall_bf1": 0.5011,
+  "floor_bf1": 0.4821
+ },
+ "320+448m edges r2": {
+  "wall_iou": 0.6643,
+  "floor_iou": 0.7209,
+  "miou": 0.6926,
+  "wall_bf1": 0.4959,
+  "floor_bf1": 0.4742
+ },
+ "320+448m edges r4": {
+  "wall_iou": 0.6632,
+  "floor_iou": 0.7194,
+  "miou": 0.6913,
+  "wall_bf1": 0.491,
+  "floor_bf1": 0.4666
+ },
+ "320+448+576m plain": {
+  "wall_iou": 0.6683,
+  "floor_iou": 0.7237,
+  "miou": 0.696,
+  "wall_bf1": 0.5154,
+  "floor_bf1": 0.5001
+ },
+ "320+448+576m islands": {
+  "wall_iou": 0.6683,
+  "floor_iou": 0.7236,
+  "miou": 0.6959,
+  "wall_bf1": 0.5165,
+  "floor_bf1": 0.5005
+ },
+ "320+448+576m edges r2": {
+  "wall_iou": 0.668,
+  "floor_iou": 0.723,
+  "miou": 0.6955,
+  "wall_bf1": 0.5111,
+  "floor_bf1": 0.492
+ },
+ "320+448+576m edges r4": {
+  "wall_iou": 0.6667,
+  "floor_iou": 0.7213,
+  "miou": 0.694,
+  "wall_bf1": 0.5043,
+  "floor_bf1": 0.4817
+ },
+ "256+384+512m plain": {
+  "wall_iou": 0.6639,
+  "floor_iou": 0.7181,
+  "miou": 0.691,
+  "wall_bf1": 0.5014,
+  "floor_bf1": 0.477
+ },
+ "256+384+512m islands": {
+  "wall_iou": 0.6639,
+  "floor_iou": 0.718,
+  "miou": 0.691,
+  "wall_bf1": 0.5031,
+  "floor_bf1": 0.4775
+ },
+ "256+384+512m edges r2": {
+  "wall_iou": 0.6635,
+  "floor_iou": 0.7173,
+  "miou": 0.6904,
+  "wall_bf1": 0.4968,
+  "floor_bf1": 0.4679
+ },
+ "256+384+512m edges r4": {
+  "wall_iou": 0.6621,
+  "floor_iou": 0.7155,
+  "miou": 0.6888,
+  "wall_bf1": 0.4898,
+  "floor_bf1": 0.4585
+ }
+}

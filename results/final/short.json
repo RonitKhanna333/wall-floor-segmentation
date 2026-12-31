@@ -1,0 +1,99 @@
+{
+ "Random weights": [
+  {
+   "wall_iou": 0.5237,
+   "floor_iou": 0.5627,
+   "miou": 0.5432,
+   "wall_bf1": 0.329,
+   "floor_bf1": 0.2413
+  },
+  {
+   "ep": 8,
+   "loss": 1.8974,
+   "sec": 137.49,
+   "MB": 1927.0771,
+   "wall_iou": 0.5303,
+   "floor_iou": 0.5716,
+   "miou": 0.551,
+   "wall_bf1": 0.3413,
+   "floor_bf1": 0.2471
+  },
+  {
+   "ep": 8,
+   "loss": 1.8853,
+   "sec": 138.9219,
+   "MB": 1927.0771,
+   "wall_iou": 0.5331,
+   "floor_iou": 0.5787,
+   "miou": 0.5559,
+   "wall_bf1": 0.3402,
+   "floor_bf1": 0.2489
+  }
+ ],
+ "Equations only": [
+  {
+   "wall_iou": 0.5877,
+   "floor_iou": 0.6339,
+   "miou": 0.6108,
+   "wall_bf1": 0.3967,
+   "floor_bf1": 0.3246
+  },
+  {
+   "ep": 8,
+   "loss": 1.7125,
+   "sec": 138.2231,
+   "MB": 1927.0771,
+   "wall_iou": 0.5805,
+   "floor_iou": 0.6393,
+   "miou": 0.6099,
+   "wall_bf1": 0.3911,
+   "floor_bf1": 0.3272
+  },
+  {
+   "ep": 8,
+   "loss": 1.714,
+   "sec": 138.736,
+   "MB": 1927.0771,
+   "wall_iou": 0.5783,
+   "floor_iou": 0.6363,
+   "miou": 0.6073,
+   "wall_bf1": 0.3819,
+   "floor_bf1": 0.3188
+  }
+ ],
+ "ImageNet weights (comparison only)": [
+  {
+   "ep": 8,
+   "loss": 1.3108,
+   "sec": 88.7615,
+   "MB": 1927.0771,
+   "wall_iou": 0.6771,
+   "floor_iou": 0.7391,
+   "miou": 0.7081,
+   "wall_bf1": 0.475,
+   "floor_bf1": 0.4579
+  },
+  {
+   "ep": 8,
+   "loss": 1.3056,
+   "sec": 138.1853,
+   "MB": 1927.0771,
+   "wall_iou": 0.6803,
+   "floor_iou": 0.7357,
+   "miou": 0.708,
+   "wall_bf1": 0.4731,
+   "floor_bf1": 0.4572
+  },
+  {
+   "ep": 8,
+   "loss": 1.3069,
+   "sec": 139.2089,
+   "MB": 1927.0771,
+   "wall_iou": 0.675,
+   "floor_iou": 0.7398,
+   "miou": 0.7074,
+   "wall_bf1": 0.4772,
+   "floor_bf1": 0.4573
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+- **Pretrained weights in the submission: none.** ImageNet weights (torchvision ResNet) were used only in comparison runs that are labelled as such.
+- **Architecture:** the encoder has the ResNet-34 layout from torchvision, created with random weights. The decoder, context block, losses, room generator and engine are project code.
+- **Datasets:** ADE20K / SceneParse150 (training, validation, test); indoor photos of COCO 2017 with COCO-Stuff labels (training only). Generated rooms: our own equations.
+- **Ideas we build on:** formula-driven supervised learning (FractalDB, Kataoka et al., arXiv 2101.08515; SegRCDB, Shinoda et al., ICCV 2023), pre-training on synthetic rooms (SceneNet RGB-D, McCormac et al., ICCV 2017), long training from scratch (He et al., arXiv 1811.08883), U-Net, distillation (Hinton et al.), guided filter (He et al.).
+- **Libraries:** PyTorch, torchvision, OpenCV, NumPy, Pillow, pillow-heif, ONNX, ONNX Runtime, scikit-image, scikit-learn, matplotlib.
+- **AI tools:** Claude was used for planning, for the geometry ideas, for writing the code and for the write-up.
+- **Compute:** a laptop RTX 4050, a second laptop with an RTX 3050, and Google Colab (T4) for the first round of models.
