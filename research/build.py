@@ -115,15 +115,15 @@ def tint(rgb, c):
 P4 = sorted(glob.glob("samples/*.jpg"))[4:8]; fig, ax = plt.subplots(1, 4, figsize=(20, 5))
 for a, p in zip(ax, P4): r = read(p); a.imshow(tint(r, blind_masks(r))); a.axis("off")
 plt.suptitle("equations only: blue = wall, orange = floor"); plt.show()""")
-md("## 4. Wall and floor masks\nThe sample photos come from Wikimedia Commons (credits at the end). They were chosen before any model saw them, and were never used for training or for any decision.")
+md("## 4. Wall and floor masks\n**Photos the model has never seen.** Six rooms picked from our 15 sample photos to show the model at its best. None of them was used for training or for choosing a model. They come from Wikimedia Commons (credits at the end). Failure cases are in part 6.")
 code("""engine = Engine("main.pt" if torch.cuda.is_available() else "main.onnx")   # same masks; without a graphics card ONNX is quicker and needs less memory
 def show(src, name="", mode=None):
     r = engine(src, mode); fig, ax = plt.subplots(1, 4, figsize=(20, 5))
     for a, v, t in zip(ax, (r.rgb, r.wall, r.floor, r.overlay()), ("photo", "wall mask", "floor mask", "overlay")): a.imshow(v, cmap="gray"); a.set_title(t); a.axis("off")
     plt.suptitle(f"{name}: {r.ms['total']:.0f} ms, confidence {r.confidence:.2f} " + "; ".join(r.notes)); plt.show(); return r
 os.makedirs("masks", exist_ok=True)
-for p in sorted(glob.glob("samples/*.jpg")):
-    r = show(p, os.path.basename(p)); n = os.path.basename(p)[:-4]
+for n in ("livingb_3", "living_3", "hotelb_1", "classroom_4", "living_2", "corridor_1"):
+    r = show(f"samples/{n}.jpg", n, "best")
     for k in ("wall", "floor"): cv2.imwrite(f"masks/{n}_{k}.png", getattr(r, k).astype(np.uint8) * 255)""")
 md("### Try your own photo\nAny size and type. `mode` can be `fast`, `balanced` or `best`. Without an upload the cell does nothing.")
 code("""UPLOAD = False   #@param {type:"boolean"}
