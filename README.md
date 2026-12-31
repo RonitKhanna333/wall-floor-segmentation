@@ -1,6 +1,8 @@
 # Wall and floor segmentation, trained from scratch
 One interior photo in, a wall mask and a floor mask out. **No pretrained weights of any kind are in the submitted models.**
 
+**[Open the live demo](https://wall-floor.vercel.app)**: choose a photo or use the camera. Both models run inside the browser, so nothing is uploaded and no server is needed. The code is in [demo/](demo), and `demo/parity.py` checks it against the Python engine: at least 99.95% of pixels are the same on all 15 sample photos.
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RonitKhanna333/wall-floor-segmentation/blob/main/notebook.ipynb)
 
 ![masks on photos the models never saw](results/final/samples.jpg)

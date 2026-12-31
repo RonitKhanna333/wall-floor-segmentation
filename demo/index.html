@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Walls and floors, found in your photo</title>
+<meta name="description" content="Choose a photo of a room and get pixel-accurate wall and floor masks. The model was trained from scratch and runs in your browser.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b82f6'/%3E%3Cpath d='M0 24 12 17h8l12 7v0a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z' fill='%23f59628'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="app.js">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the demo</a>
+<header class="bar">
+  <span class="brand">Wall &amp; Floor</span>
+  <nav aria-label="Page">
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a class="wide" href="https://colab.research.google.com/github/RonitKhanna333/wall-floor-segmentation/blob/main/notebook.ipynb">Notebook</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Find every wall.<br>And the floor.</h1>
+    <p class="lead">Choose a photo of a room. The model marks its walls and floor right here in your browser, so the photo never leaves your device.</p>
+    <div class="actions">
+      <button class="primary" id="choose" type="button">Choose a photo</button>
+      <button class="quiet" id="camera" type="button">Use the camera</button>
+      <input id="file" type="file" accept="image/*,.heic,.heif" hidden>
+    </div>
+  </section>
+
+  <section id="stage" class="stage" aria-label="Demo" tabindex="-1">
+    <div class="frame" id="frame">
+      <canvas id="photo" role="img" aria-label="The chosen photo"></canvas>
+      <canvas id="mask" aria-hidden="true"></canvas>
+      <video id="video" playsinline muted hidden></video>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Compare the masks with the photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span></span></div>
+      <div class="busy" id="busy" hidden><i></i><span id="busytext">Loading the model</span></div>
+    </div>
+    <div class="controls">
+      <div class="segments" role="radiogroup" aria-label="What to show" id="views">
+        <label><input type="radio" name="view" value="both" checked><span>Both</span></label>
+        <label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+        <label><input type="radio" name="view" value="wall"><span>Wall mask</span></label>
+        <label><input type="radio" name="view" value="floor"><span>Floor mask</span></label>
+      </div>
+      <div class="segments" role="radiogroup" aria-label="Model" id="modes">
+        <label><input type="radio" name="mode" value="best" checked><span>Best</span></label>
+        <label><input type="radio" name="mode" value="fast"><span>Fast</span></label>
+      </div>
+    </div>
+    <p class="status" id="status" role="status">Loading the model</p>
+  </section>
+
+  <dl class="facts" id="facts">
+    <div><dt><i class="dot wall"></i>Wall</dt><dd id="wallshare">&ndash;</dd></div>
+    <div><dt><i class="dot floor"></i>Floor</dt><dd id="floorshare">&ndash;</dd></div>
+    <div><dt>Confidence</dt><dd id="confidence">&ndash;</dd></div>
+    <div><dt>Time on this device</dt><dd id="time">&ndash;</dd></div>
+  </dl>
+  <p class="note" id="note" hidden></p>
+  <div class="actions save"><button class="quiet" id="savewall" type="button" disabled>Save wall mask</button><button class="quiet" id="savefloor" type="button" disabled>Save floor mask</button></div>
+
+  <section class="samples" aria-labelledby="samplestitle">
+    <h2 id="samplestitle">Or start with one of these</h2>
+    <p>The model never saw these rooms in training. They were picked because they come out well, so try your own too.</p>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="story" id="how" aria-labelledby="howtitle">
+    <h2 id="howtitle">It learned from equations first.</h2>
+    <p class="lead">Before the network saw a single photo, it practised on 64,000 rooms drawn by ray equations. The formula that draws a pixel also knows what it is, so every label is exact.</p>
+    <div class="tiles">
+      <figure><img src="img/room.webp" width="720" height="720" loading="lazy" alt="Four simple computer-drawn rooms with patterned walls and floors"><figcaption><strong>Drawn by a formula.</strong> Boxes, light and patterns. No 3D models.</figcaption></figure>
+      <figure><img src="img/label.webp" width="720" height="720" loading="lazy" alt="The same four rooms with wall, floor and ceiling in flat colours"><figcaption><strong>Labelled by the same formula.</strong> Exact, and free.</figcaption></figure>
+      <figure><img src="img/blind.webp" width="720" height="720" loading="lazy" alt="Four real rooms with rough wall and floor masks"><figcaption><strong>First look at real rooms.</strong> Rough, but already there, before any photo was used for training.</figcaption></figure>
+    </div>
+    <p class="after">Then it trained on 31,747 labelled photos. Neither model here uses pretrained weights.</p>
+  </section>
+
+  <section class="story" id="results" aria-labelledby="resultstitle">
+    <h2 id="resultstitle">Measured on 931 photos it had never seen.</h2>
+    <dl class="numbers">
+      <div><dd>0.779</dd><dt>mean IoU of wall and floor, main model</dt></div>
+      <div><dd>0.818</dd><dt>on the 507 ordinary rooms, such as bedrooms and kitchens</dt></div>
+      <div><dd>2.6M</dd><dt>parameters in the fast model, which scores 0.701</dt></div>
+    </dl>
+    <p class="after"><strong>Where it still struggles:</strong> rugs on carpet, a ceiling the same colour as the wall, dark wood beside dark wood, sloped attic ceilings and strongly tilted photos.</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://colab.research.google.com/github/RonitKhanna333/wall-floor-segmentation/blob/main/notebook.ipynb">Notebook with the maths</a> <a href="https://github.com/RonitKhanna333/wall-floor-segmentation">Code and weights</a> <a href="https://github.com/RonitKhanna333/wall-floor-segmentation/blob/main/research/disclosure.md">Data, papers and AI tools used</a></p>
+  <p id="credits">Sample photos: Wikimedia Commons. </p>
+</footer>
+<div class="drop" id="drop" aria-hidden="true"><span>Drop the photo</span></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
