@@ -11,7 +11,7 @@ if len(sys.argv) > 1:
     print(json.dumps(m | dict(peak=pk, MB=(W / f).stat().st_size / 1e6)))
 else:
     import torch; R = []; cpu = next(l.split(":")[1].strip() for l in open("/proc/cpuinfo") if "model name" in l)
-    for f, n in (("main.pt", "Main"), ("small.pt", "Small"), ("small.onnx", "Small, ONNX")):
+    for f, n in (("main.pt", "Main"), ("small.pt", "Small"), ("main.onnx", "Main, ONNX"), ("small.onnx", "Small, ONNX")):
         for dev in ("cuda", "cpu"):
             if dev == "cuda" and (f.endswith("onnx") or not torch.cuda.is_available()): continue
             for mode in ("fast", "balanced", "best"):

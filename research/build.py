@@ -32,7 +32,23 @@ if SH:  # {label: [one result per random seed]}
     n = max(map(len, SH.values())); avg = lambda v, k: sum(q[k] for q in v) / len(v)
     RES += f"\n### Only the starting weights differ (same network, photos and 76,800 training crops; validation; {n} random seed{'s' if n > 1 else ''})\n| Start | Wall IoU | Floor IoU | mIoU | mIoU of each seed |\n|---|---|---|---|---|\n" + "".join(f"| {k} | {f3(avg(v, 'wall_iou'))} | {f3(avg(v, 'floor_iou'))} | **{f3(avg(v, 'miou'))}** | {', '.join(f3(q['miou']) for q in v)} |\n" for k, v in SH.items())
     RES += "\nImageNet weights are still the best start on a short schedule. The equations recover part of that gap without a single outside photo, and long training does the rest.\n"
-if SP: RES += "\n### Speed and memory (whole path: resize, network, enlarge, clean up; 640 x 480 photo; median of 30)\n| Model | Runs on | Mode | Whole photo | Network only | File | Peak memory |\n|---|---|---|---|---|---|---|\n" + "".join(f"| {s['model']} | {s['device']} | {s['mode']} | {s['total']:.0f} ms | {s['network']:.0f} ms | {s['MB']:.1f} MB | {s['peak']} |\n" for s in SP)
+if SP: RES += "\n### Speed and memory (whole path: resize, network, enlarge, clean up; 640 x 480 photo; median of 30)\n| Model | Runs on | Mode | Whole photo | Network, enlarging, class choice | File | Peak memory |\n|---|---|---|---|---|---|---|\n" + "".join(f"| {s['model']} | {s['device']} | {s['mode']} | {s['total']:.0f} ms | {s['network']:.0f} ms | {s['MB']:.1f} MB | {s['peak']} |\n" for s in SP)
+OLD, SM = J("results/final/speed_before.json", []), J("results/final/same_masks.json", {})
+if SP and OLD and SM:
+    t = lambda L, m, d, o: next(s["total"] for s in L if s["model"] == m and d in s["device"] and s["mode"] == o); gp = "RTX"; cp = "Ryzen"
+    row2 = lambda lab, a, b: f"| {lab} | {a:.0f} ms | **{b:.0f} ms** | {a / b:.1f}x |\n"
+    RES += "\n### Engine optimisation: same weights, before and after\n| Whole photo, 640 x 480 | Before | After | Faster |\n|---|---|---|---|\n" + row2("Main, best mode, graphics card", t(OLD, "Main", gp, "best"), t(SP, "Main", gp, "best")) + row2("Main, balanced mode, graphics card", t(OLD, "Main", gp, "balanced"), t(SP, "Main", gp, "balanced")) + row2("Main, best mode, processor (now ONNX)", t(OLD, "Main", cp, "best"), t(SP, "Main, ONNX", cp, "best")) + row2("Small, fast mode, processor (ONNX)", t(OLD, "Small, ONNX", cp, "fast"), t(SP, "Small, ONNX", cp, "fast"))
+    RES += f"""
+What changed:
+1. **Measured first.** On the graphics card up to half the time of a single pass went into simple steps *after* the network: picking the best class, the confidence and the contrast check.
+2. Enlarging the scores and picking the class now happen on the graphics card, so only the finished label map travels back.
+3. Photo and mirror image run as one batch. The network runs in 16-bit floats.
+4. On a processor, OpenCV comparisons replace numpy's argmax, and the main model runs in ONNX Runtime. ONNX needs fixed-size pooling, so the pyramid pooling is written as running sums: the mean of a block is a difference of two sums, for any picture size.
+5. ONNX files store 16-bit weights, half the size.
+6. ONNX Runtime gets one thread per physical core. With its automatic setting the main model jumped between about 220 and 365 ms from one start to the next; now it stays at about 220 ms.
+
+**Same masks?** On 931 validation photos the new engine agrees with the old one on {100 * SM["new main.pt"]["same_pixels"]:.3f}% of pixels (PyTorch) and {100 * SM["new main.onnx"]["same_pixels"]:.3f}% (ONNX); mIoU is {SM["old main.pt"]["miou"]:.3f} before and {SM["new main.pt"]["miou"]:.3f} after. The test set was not scored again.
+"""
 RES += (H / "lessons.md").read_text() if (H / "lessons.md").exists() else ""
 (P / "RESULTS.md").write_text("# Results\n" + RES)
 
@@ -51,7 +67,7 @@ def get(name, to=None):
     to = to or name
     if not os.path.exists(to): urllib.request.urlretrieve(f"{{BASE}}/{{name}}", to)
     return to
-for f in ("main.pt", "small.pt", "small.onnx", "rooms.pt"): get("weights/release/" + f, f)
+for f in ("main.pt", "main.onnx", "small.pt", "small.onnx", "rooms.pt"): get("weights/release/" + f, f)
 for c in json.load(open(get("samples/credits.json", "samples/credits.json"))): get("samples/" + c["file"], "samples/" + c["file"])
 print("ready")""")
 md(r"""## 1. The problem and the maths
@@ -100,7 +116,7 @@ P4 = sorted(glob.glob("samples/*.jpg"))[4:8]; fig, ax = plt.subplots(1, 4, figsi
 for a, p in zip(ax, P4): r = read(p); a.imshow(tint(r, blind_masks(r))); a.axis("off")
 plt.suptitle("equations only: blue = wall, orange = floor"); plt.show()""")
 md("## 4. Wall and floor masks\nThe sample photos come from Wikimedia Commons (credits at the end). They were chosen before any model saw them, and were never used for training or for any decision.")
-code("""engine = Engine("main.pt")
+code("""engine = Engine("main.pt" if torch.cuda.is_available() else "main.onnx")   # same masks; without a graphics card ONNX is quicker and needs less memory
 def show(src, name="", mode=None):
     r = engine(src, mode); fig, ax = plt.subplots(1, 4, figsize=(20, 5))
     for a, v, t in zip(ax, (r.rgb, r.wall, r.floor, r.overlay()), ("photo", "wall mask", "floor mask", "overlay")): a.imshow(v, cmap="gray"); a.set_title(t); a.axis("off")
@@ -120,7 +136,7 @@ if UPLOAD:
 md("## 5. Speed and memory on this machine")
 code("""import resource
 r = read(sorted(glob.glob("samples/*.jpg"))[0]); r = cv2.resize(r, (640, 480)); print("graphics card:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none")
-for f in ("main.pt", "small.pt", "small.onnx"):
+for f in ("main.pt", "main.onnx", "small.pt", "small.onnx"):
     e = Engine(f)
     for m in ("fast", "balanced", "best"):
         t = [e(r, m).ms for _ in range(8)][2:]; print(f"{f:11s} {m:9s} whole photo {np.median([q['total'] for q in t]):7.1f} ms   network {np.median([q['network'] for q in t]):7.1f} ms   file {os.path.getsize(f)/1e6:5.1f} MB")

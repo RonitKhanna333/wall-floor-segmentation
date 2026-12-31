@@ -30,23 +30,44 @@ The ImageNet comparison trained on fewer photos and for less time than the main 
 ImageNet weights are still the best start on a short schedule. The equations recover part of that gap without a single outside photo, and long training does the rest.
 
 ### Speed and memory (whole path: resize, network, enlarge, clean up; 640 x 480 photo; median of 30)
-| Model | Runs on | Mode | Whole photo | Network only | File | Peak memory |
+| Model | Runs on | Mode | Whole photo | Network, enlarging, class choice | File | Peak memory |
 |---|---|---|---|---|---|---|
-| Main | NVIDIA GeForce RTX 4050 Laptop GPU | fast | 37 ms | 18 ms | 51.6 MB | 143 MB graphics memory |
-| Main | NVIDIA GeForce RTX 4050 Laptop GPU | balanced | 45 ms | 26 ms | 51.6 MB | 174 MB graphics memory |
-| Main | NVIDIA GeForce RTX 4050 Laptop GPU | best | 83 ms | 65 ms | 51.6 MB | 174 MB graphics memory |
-| Main | AMD Ryzen 7 7435HS | fast | 113 ms | 94 ms | 51.6 MB | 898 MB RAM (whole process) |
-| Main | AMD Ryzen 7 7435HS | balanced | 170 ms | 151 ms | 51.6 MB | 926 MB RAM (whole process) |
-| Main | AMD Ryzen 7 7435HS | best | 322 ms | 305 ms | 51.6 MB | 926 MB RAM (whole process) |
-| Small | NVIDIA GeForce RTX 4050 Laptop GPU | fast | 33 ms | 16 ms | 5.2 MB | 25 MB graphics memory |
-| Small | NVIDIA GeForce RTX 4050 Laptop GPU | balanced | 49 ms | 30 ms | 5.2 MB | 36 MB graphics memory |
-| Small | NVIDIA GeForce RTX 4050 Laptop GPU | best | 76 ms | 58 ms | 5.2 MB | 36 MB graphics memory |
-| Small | AMD Ryzen 7 7435HS | fast | 49 ms | 31 ms | 5.2 MB | 624 MB RAM (whole process) |
-| Small | AMD Ryzen 7 7435HS | balanced | 60 ms | 41 ms | 5.2 MB | 649 MB RAM (whole process) |
-| Small | AMD Ryzen 7 7435HS | best | 100 ms | 81 ms | 5.2 MB | 654 MB RAM (whole process) |
-| Small, ONNX | AMD Ryzen 7 7435HS | fast | 43 ms | 21 ms | 10.3 MB | 589 MB RAM (whole process) |
-| Small, ONNX | AMD Ryzen 7 7435HS | balanced | 45 ms | 24 ms | 10.3 MB | 589 MB RAM (whole process) |
-| Small, ONNX | AMD Ryzen 7 7435HS | best | 95 ms | 71 ms | 10.3 MB | 589 MB RAM (whole process) |
+| Main | NVIDIA GeForce RTX 4050 Laptop GPU | fast | 14 ms | 8 ms | 51.6 MB | 106 MB graphics memory |
+| Main | NVIDIA GeForce RTX 4050 Laptop GPU | balanced | 15 ms | 9 ms | 51.6 MB | 106 MB graphics memory |
+| Main | NVIDIA GeForce RTX 4050 Laptop GPU | best | 19 ms | 14 ms | 51.6 MB | 147 MB graphics memory |
+| Main | AMD Ryzen 7 7435HS | fast | 94 ms | 88 ms | 51.6 MB | 897 MB RAM (whole process) |
+| Main | AMD Ryzen 7 7435HS | balanced | 156 ms | 149 ms | 51.6 MB | 926 MB RAM (whole process) |
+| Main | AMD Ryzen 7 7435HS | best | 313 ms | 305 ms | 51.6 MB | 1100 MB RAM (whole process) |
+| Small | NVIDIA GeForce RTX 4050 Laptop GPU | fast | 12 ms | 6 ms | 5.2 MB | 16 MB graphics memory |
+| Small | NVIDIA GeForce RTX 4050 Laptop GPU | balanced | 13 ms | 6 ms | 5.2 MB | 24 MB graphics memory |
+| Small | NVIDIA GeForce RTX 4050 Laptop GPU | best | 17 ms | 10 ms | 5.2 MB | 42 MB graphics memory |
+| Small | AMD Ryzen 7 7435HS | fast | 31 ms | 25 ms | 5.2 MB | 623 MB RAM (whole process) |
+| Small | AMD Ryzen 7 7435HS | balanced | 46 ms | 39 ms | 5.2 MB | 655 MB RAM (whole process) |
+| Small | AMD Ryzen 7 7435HS | best | 84 ms | 77 ms | 5.2 MB | 711 MB RAM (whole process) |
+| Main, ONNX | AMD Ryzen 7 7435HS | fast | 66 ms | 58 ms | 51.5 MB | 588 MB RAM (whole process) |
+| Main, ONNX | AMD Ryzen 7 7435HS | balanced | 109 ms | 101 ms | 51.5 MB | 588 MB RAM (whole process) |
+| Main, ONNX | AMD Ryzen 7 7435HS | best | 218 ms | 212 ms | 51.5 MB | 655 MB RAM (whole process) |
+| Small, ONNX | AMD Ryzen 7 7435HS | fast | 20 ms | 14 ms | 5.2 MB | 588 MB RAM (whole process) |
+| Small, ONNX | AMD Ryzen 7 7435HS | balanced | 33 ms | 25 ms | 5.2 MB | 588 MB RAM (whole process) |
+| Small, ONNX | AMD Ryzen 7 7435HS | best | 55 ms | 47 ms | 5.2 MB | 588 MB RAM (whole process) |
+
+### Engine optimisation: same weights, before and after
+| Whole photo, 640 x 480 | Before | After | Faster |
+|---|---|---|---|
+| Main, best mode, graphics card | 83 ms | **19 ms** | 4.3x |
+| Main, balanced mode, graphics card | 45 ms | **15 ms** | 2.9x |
+| Main, best mode, processor (now ONNX) | 322 ms | **218 ms** | 1.5x |
+| Small, fast mode, processor (ONNX) | 43 ms | **20 ms** | 2.1x |
+
+What changed:
+1. **Measured first.** On the graphics card up to half the time of a single pass went into simple steps *after* the network: picking the best class, the confidence and the contrast check.
+2. Enlarging the scores and picking the class now happen on the graphics card, so only the finished label map travels back.
+3. Photo and mirror image run as one batch. The network runs in 16-bit floats.
+4. On a processor, OpenCV comparisons replace numpy's argmax, and the main model runs in ONNX Runtime. ONNX needs fixed-size pooling, so the pyramid pooling is written as running sums: the mean of a block is a difference of two sums, for any picture size.
+5. ONNX files store 16-bit weights, half the size.
+6. ONNX Runtime gets one thread per physical core. With its automatic setting the main model jumped between about 220 and 365 ms from one start to the next; now it stays at about 220 ms.
+
+**Same masks?** On 931 validation photos the new engine agrees with the old one on 99.997% of pixels (PyTorch) and 99.990% (ONNX); mIoU is 0.762 before and 0.762 after. The test set was not scored again.
 
 ### What we tried, and what it taught us (validation unless marked test)
 1. **Geometry as an input did not help.** Our first plan gave the network the image row, then a tilt map from vanishing lines, then a loss against floor above the horizon. None beat the plain U-Net on the test set (changes of 0.000, -0.006 and -0.003). A network finds "floor is low" by itself.

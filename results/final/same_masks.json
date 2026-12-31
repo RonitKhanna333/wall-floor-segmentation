@@ -1,0 +1,38 @@
+{
+ "old main.pt": {
+  "miou": 0.7616,
+  "wall_bf1": 0.5864,
+  "same_pixels": 1.0,
+  "worst_photo": 1.0
+ },
+ "new main.pt": {
+  "miou": 0.7617,
+  "wall_bf1": 0.5864,
+  "same_pixels": 0.99997,
+  "worst_photo": 0.9995
+ },
+ "new main.onnx": {
+  "miou": 0.7617,
+  "wall_bf1": 0.5864,
+  "same_pixels": 0.9999,
+  "worst_photo": 0.9978
+ },
+ "old small.pt": {
+  "miou": 0.686,
+  "wall_bf1": 0.488,
+  "same_pixels": 1.0,
+  "worst_photo": 1.0
+ },
+ "new small.pt": {
+  "miou": 0.686,
+  "wall_bf1": 0.488,
+  "same_pixels": 0.99994,
+  "worst_photo": 0.9992
+ },
+ "new small.onnx": {
+  "miou": 0.686,
+  "wall_bf1": 0.488,
+  "same_pixels": 0.99986,
+  "worst_photo": 0.9985
+ }
+}

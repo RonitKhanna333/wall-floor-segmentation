@@ -25,7 +25,12 @@ On the 507 ordinary rooms (bedrooms, kitchens, offices and so on) the main model
 pip install torch torchvision opencv-python-headless pillow pillow-heif onnxruntime
 python research/engine.py weights/release/main.pt my_photos/ -o masks --mode best
 ```
-JPEG, PNG, WebP and HEIC work, at any size and phone rotation. `small.onnx` runs without PyTorch.
+JPEG, PNG, WebP and HEIC work, at any size and phone rotation. `main.onnx` and `small.onnx` run without PyTorch.
+
+| 640 x 480 photo, everything included | RTX 4050 laptop | Ryzen 7 processor (ONNX) |
+|---|---|---|
+| Main model, best mode | 19 ms | 218 ms |
+| Small model, fast mode | 12 ms | 20 ms |
 
 ## Files
 - `notebook.ipynb`: the whole submission, runs from a fresh Colab runtime
